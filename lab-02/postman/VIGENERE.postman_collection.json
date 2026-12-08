@@ -1,0 +1,75 @@
+{
+  "info": {
+    "_postman_id": "e39f788c-2a7b-5314-ac0a-11bc86205a2c",
+    "name": "VIGENERE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "encrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"plain_text\": \"HELLO\",\n    \"key\": \"KEY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/vigenere/encrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "vigenere",
+            "encrypt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "decrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cipher_text\": \"RIJVS\",\n    \"key\": \"KEY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/vigenere/decrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "vigenere",
+            "decrypt"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

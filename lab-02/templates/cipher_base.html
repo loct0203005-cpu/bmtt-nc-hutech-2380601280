@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}{{ meta.title }}{% endblock %}
+{% block content %}
+<h1>{{ meta.title }}</h1>
+<p class="desc">{% block description %}{{ meta.short }}{% endblock %}</p>
+
+<div class="grid">
+    {% for m in ['encrypt', 'decrypt'] %}
+    <form class="card" method="post" action="{{ url_for('cipher_action', name=name, mode=m) }}">
+        <h2>{{ 'Encrypt (mã hoá)' if m == 'encrypt' else 'Decrypt (giải mã)' }}</h2>
+
+        <label for="text_{{ m }}">{{ 'Plain text' if m == 'encrypt' else 'Cipher text' }}</label>
+        <textarea id="text_{{ m }}" name="text" rows="3" required>{{ form.text if mode == m else '' }}</textarea>
+
+        <label for="key_{{ m }}">{{ meta.key_label }}</label>
+        <input id="key_{{ m }}" name="key" type="{{ meta.key_type }}" required
+               {% if meta.key_type == 'number' %}step="1"{% endif %}
+               value="{{ form.key if mode == m else meta.key_default }}">
+
+        <button type="submit">{{ 'Encrypt' if m == 'encrypt' else 'Decrypt' }}</button>
+
+        {% if mode == m %}
+            {% if error %}
+            <div class="result error"><b>Lỗi:</b> {{ error }}</div>
+            {% else %}
+            <div class="result">
+                <b>{{ 'Cipher text' if m == 'encrypt' else 'Plain text' }}:</b>
+                <pre>{{ result }}</pre>
+            </div>
+            {% endif %}
+        {% endif %}
+    </form>
+    {% endfor %}
+</div>
+
+{% block extra %}{% endblock %}
+{% endblock %}

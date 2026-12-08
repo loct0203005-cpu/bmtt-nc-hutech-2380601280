@@ -1,0 +1,108 @@
+{
+  "info": {
+    "_postman_id": "e373ad0e-5bbe-59d4-956c-ac7ea9345e4b",
+    "name": "PLAY FAIR",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "creatematrix",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"key\": \"MONARCHY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/playfair/creatematrix",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "playfair",
+            "creatematrix"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "encrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"plain_text\": \"HELLOWORLD\",\n    \"key\": \"MONARCHY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/playfair/encrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "playfair",
+            "encrypt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "decrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cipher_text\": \"CFSUNVNMTC\",\n    \"key\": \"MONARCHY\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/playfair/decrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "playfair",
+            "decrypt"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

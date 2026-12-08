@@ -1,0 +1,75 @@
+{
+  "info": {
+    "_postman_id": "6131a2d7-d57d-53b2-be9c-50540698ad6f",
+    "name": "CAESAR",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "encrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"plain_text\": \"HELLO\",\n    \"key\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/caesar/encrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "caesar",
+            "encrypt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "decrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cipher_text\": \"KHOOR\",\n    \"key\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/caesar/decrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "caesar",
+            "decrypt"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

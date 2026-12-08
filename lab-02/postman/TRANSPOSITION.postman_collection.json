@@ -1,0 +1,75 @@
+{
+  "info": {
+    "_postman_id": "16348996-6315-539a-8ec7-545a10868b57",
+    "name": "TRANSPOSITION",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "encrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"plain_text\": \"HELLO WORLD\",\n    \"key\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/transposition/encrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "transposition",
+            "encrypt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "decrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cipher_text\": \"HLWLEOODL R\",\n    \"key\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/transposition/decrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "transposition",
+            "decrypt"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

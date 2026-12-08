@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Classic Ciphers - Home{% endblock %}
+{% block content %}
+<h1>Mã hoá cổ điển với Python Flask</h1>
+<p class="desc">Chọn một loại mật mã trong menu (hoặc bên dưới) để thử chức năng Encrypt / Decrypt.</p>
+<div class="grid">
+    {% for key, item in menu.items() %}
+    <a class="card" href="{{ url_for('cipher_page', name=key) }}">
+        <h2>{{ item.title }}</h2>
+        <p>{{ item.short }}</p>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

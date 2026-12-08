@@ -1,0 +1,15 @@
+{% extends "cipher_base.html" %}
+{% block description %}Ma trận 5x5 được tạo từ khoá (J được gộp vào I). Văn bản được chia thành từng cặp chữ cái; cặp trùng nhau được thay chữ thứ hai bằng X (LL → LX), ký tự lẻ cuối cùng được ghép với X. Ví dụ: HELLOWORLD với key = KEYWORD cho kết quả GYIZKOKCGC.{% endblock %}
+
+{% block extra %}
+{% if matrix %}
+<div class="card" style="margin-top: 18px;">
+    <h2>Ma trận Playfair (key = {{ form.key }})</h2>
+    <table class="matrix">
+        {% for row in matrix %}
+        <tr>{% for letter in row %}<td>{{ letter }}</td>{% endfor %}</tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+{% endblock %}

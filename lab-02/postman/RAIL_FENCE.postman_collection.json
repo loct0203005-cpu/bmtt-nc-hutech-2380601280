@@ -1,0 +1,75 @@
+{
+  "info": {
+    "_postman_id": "03eb3740-fe1e-5707-bb31-50dc3f351d98",
+    "name": "RAIL FENCE",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "encrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"plain_text\": \"HELLO WORLD\",\n    \"key\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/railfence/encrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "railfence",
+            "encrypt"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "decrypt",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"cipher_text\": \"HOREL OLLWD\",\n    \"key\": 3\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/railfence/decrypt",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "railfence",
+            "decrypt"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
